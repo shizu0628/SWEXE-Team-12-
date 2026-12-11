@@ -1,0 +1,77 @@
+<div class="container">
+  <h1>投稿写真の審査・承認（管理者画面）</h1>
+
+  <% if notice %>
+    <p style="color: green; font-weight: bold;"><%= notice %></p>
+  <% end %>
+  <% if alert %>
+    <p style="color: red; font-weight: bold;"><%= alert %></p>
+  <% end %>
+
+  <h2>審査待ちの投稿一覧（<%= @pending_posts.count %>件）</h2>
+  <% if @pending_posts.any? %>
+    <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+      <thead>
+        <tr>
+          <th>投稿日時</th>
+          <th>投稿者</th>
+          <th>観光スポット</th>
+          <th>付与ポイント</th>
+          <th>写真URL</th>
+          <th>審査操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @pending_posts.each do |post| %>
+          <tr>
+            <td><%= post.created_at.strftime("%Y/%m/%d %H:%M") %></td>
+            <td><%= post.user.name %></td>
+            <td><%= post.spot.name %></td>
+            <td><%= post.spot.points %> pt</td>
+            <td>
+              <%= link_to post.photo_url, post.photo_url, target: "_blank", rel: "noopener" %>
+            </td>
+            <td style="white-space: nowrap;">
+              <%= button_to "承認する", approve_admin_photo_post_path(post), method: :patch, data: { turbo_confirm: "#{post.user.name}さんに#{post.spot.points}ptを付与して承認しますか？" }, style: "background-color: #28a745; color: white; border: none; padding: 6px 12px; cursor: pointer; margin-right: 4px;" %>
+              <%= button_to "却下する", reject_admin_photo_post_path(post), method: :patch, data: { turbo_confirm: "この投稿を却下しますか？（ポイントは付与されません）" }, style: "background-color: #dc3545; color: white; border: none; padding: 6px 12px; cursor: pointer;" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>現在、審査待ちの投稿はありません。</p>
+  <% end %>
+
+  <h2>最近の審査履歴（最新20件）</h2>
+  <% if @reviewed_posts.any? %>
+    <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th>審査日時</th>
+          <th>投稿者</th>
+          <th>観光スポット</th>
+          <th>ポイント</th>
+          <th>ステータス</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @reviewed_posts.each do |post| %>
+          <tr>
+            <td><%= post.updated_at.strftime("%Y/%m/%d %H:%M") %></td>
+            <td><%= post.user.name %></td>
+            <td><%= post.spot.name %></td>
+            <td><%= post.spot.points %> pt</td>
+            <td><%= post.status %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  <% else %>
+    <p>まだ審査履歴はありません。</p>
+  <% end %>
+
+  <div style="margin-top: 20px;">
+    <%= link_to "トップ画面へ戻る", root_path %>
+  </div>
+</div>
