@@ -1,32 +1,49 @@
-<h1>観光スポット一覧</h1>
+<h1>おすすめ観光スポット一覧</h1>
 
-<p>
-  <%= link_to "自分の投稿履歴・審査状況を見る", photo_posts_path %>
-</p>
+<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+  <p style="margin: 0; color: #475569;">現地で撮影した写真を投稿すると、地域加盟店で使えるポイントがもらえます！</p>
+  <%= link_to "自分の投稿履歴・ポイント確認", point_transactions_path, class: "btn-primary" %>
+</div>
 
-<% if @spots.any? %>
-  <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 100%; max-width: 800px;">
-    <thead>
-      <tr style="background-color: #f4f4f4;">
-        <th>スポット名</th>
-        <th>説明</th>
-        <th>獲得ポイント</th>
-        <th>操作</th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @spots.each do |spot| %>
-        <tr>
-          <td><%= link_to spot.name, spot_path(spot) %></td>
-          <td><%= spot.description %></td>
-          <td><strong><%= spot.reward_points %> pt</strong></td>
-          <td>
-            <%= link_to "写真を投稿する", new_photo_post_path(spot_id: spot.id) %>
-          </td>
-        </tr>
+<div class="spot-grid">
+  <% @spots.each do |spot| %>
+    <div class="spot-card">
+      <% if spot.name.include?("資料館") %>
+        <!-- 飯塚歴史資料館 専用ビジュアル -->
+        <div style="height: 200px; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #93c5fd 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; position: relative; overflow: hidden;">
+          <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
+          </svg>
+          <span style="margin-top: 8px; font-weight: bold; letter-spacing: 2px; font-size: 0.9rem; background: rgba(0,0,0,0.25); padding: 4px 12px; border-radius: 999px;">歴史・文化スポット</span>
+        </div>
+      <% else %>
+        <!-- 旧伊藤伝右衛門邸 専用ビジュアル（日本庭園・紅葉イメージ） -->
+        <div style="height: 200px; background: linear-gradient(135deg, #065f46 0%, #0d9488 55%, #d97706 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; position: relative; overflow: hidden;">
+          <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 20h20"/><path d="M4 20v-6l8-6 8 6v6"/><path d="M9 20v-5h6v5"/><path d="M12 3v5"/><path d="M7 9l5-4 5 4"/>
+          </svg>
+          <span style="margin-top: 8px; font-weight: bold; letter-spacing: 2px; font-size: 0.9rem; background: rgba(0,0,0,0.25); padding: 4px 12px; border-radius: 999px;">日本庭園・歴史的建造物</span>
+        </div>
       <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p>現在登録されている観光スポットはありません。</p>
-<% end %>
+
+      <div class="spot-card-body">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <h3 style="margin: 0; font-size: 1.2rem; color: #0f172a;">
+              <%= link_to spot.name, spot_path(spot), style: "text-decoration: none; color: inherit;" %>
+            </h3>
+            <span class="badge-points">+<%= spot.reward_points %> pt</span>
+          </div>
+          <p style="color: #475569; font-size: 0.94rem; line-height: 1.6; margin-bottom: 18px;">
+            <%= spot.description %>
+          </p>
+        </div>
+        <div>
+          <%= link_to "このスポットの写真を投稿する", new_photo_post_path(spot_id: spot.id), class: "btn-primary", style: "width: 100%;" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<p style="margin-top: 28px;"><%= link_to "← トップ画面へ戻る", root_path, style: "color: #0f766e; font-weight: bold; text-decoration: none;" %></p>
