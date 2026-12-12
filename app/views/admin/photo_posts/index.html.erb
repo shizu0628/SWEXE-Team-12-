@@ -1,0 +1,74 @@
+<h1>投稿審査・ポイント承認（管理者）</h1>
+
+<h2>審査待ちの投稿一覧</h2>
+<% if @pending_posts.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>投稿日時</th>
+        <th>投稿者</th>
+        <th>観光スポット</th>
+        <th>投稿画像</th>
+        <th>付与ポイント</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @pending_posts.each do |post| %>
+        <tr>
+          <td><%= post.created_at.strftime("%Y/%m/%d %H:%M") %></td>
+          <td><%= post.user.name %></td>
+          <td><%= post.spot.name %></td>
+          <td>
+            <% if post.image_url.present? %>
+              <img src="<%= post.image_url %>" alt="投稿写真" style="width: 120px; height: 80px; object-fit: cover; border-radius: 6px;">
+            <% else %>
+              <span>画像なし</span>
+            <% end %>
+          </td>
+          <td><%= post.spot.reward_points %> pt</td>
+          <td>
+            <div style="display: flex; gap: 8px;">
+              <%= button_to "承認する", approve_admin_photo_post_path(post), method: :patch, class: "btn-primary" %>
+              <%= button_to "却下", reject_admin_photo_post_path(post), method: :patch, class: "btn-logout" %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>現在、審査待ちの投稿はありません。</p>
+<% end %>
+
+<h2>最近の審査履歴</h2>
+<% if @reviewed_posts.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>更新日時</th>
+        <th>投稿者</th>
+        <th>観光スポット</th>
+        <th>結果</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @reviewed_posts.each do |post| %>
+        <tr>
+          <td><%= post.updated_at.strftime("%Y/%m/%d %H:%M") %></td>
+          <td><%= post.user.name %></td>
+          <td><%= post.spot.name %></td>
+          <td>
+            <strong style="color: <%= post.status == '承認' ? '#16a34a' : '#dc2626' %>;">
+              <%= post.status %>
+            </strong>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>審査履歴はまだありません。</p>
+<% end %>
+
+<p style="margin-top: 24px;"><%= link_to "← トップ画面へ戻る", root_path, style: "color: #0f766e; font-weight: bold; text-decoration: none;" %></p>
