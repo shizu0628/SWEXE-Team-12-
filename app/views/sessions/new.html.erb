@@ -1,12 +1,15 @@
-<h1>ログイン</h1>
+<div class="login-box">
+  <div style="font-size: 2rem; font-weight: 800; color: #0d9488; margin-bottom: 6px;">SpotLink</div>
+  <p style="color: #64748b; margin-top: 0; margin-bottom: 24px;">地域の魅力を撮影して、ポイントで旅を楽しもう</p>
 
-<%= form_with url: login_path, local: true do |f| %>
-  <div>
-    <%= f.label :user_id, "ログインするユーザーを選択" %><br>
-    <%= f.collection_select :user_id, @users, :id, :name, { prompt: "選択してください" } %>
-  </div>
+  <%= form_with url: login_path, local: true do |f| %>
+    <div style="text-align: left;">
+      <%= f.label :user_id, "アカウントを選択してログイン", style: "font-weight: bold; color: #334155;" %>
+      <%= f.collection_select :user_id, @users, :id, :name, { prompt: "ユーザーを選択してください" } %>
+    </div>
 
-  <div style="margin-top: 12px;">
-    <%= f.submit "ログイン" %>
-  </div>
-<% end %>
+    <div>
+      <%= f.submit "ログインして始める", style: "width: 100%; padding: 12px; font-size: 1.05rem;" %>
+    </div>
+  <% end %>
+</div>
