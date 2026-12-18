@@ -8,3 +8,260 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+/* === SpotLink 観光サイト風デザイン === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+  color: #2c3e50;
+  min-height: 100vh;
+  position: relative;
+  background-color: #1a2a3a;
+}
+
+/* 紅葉・海・日本庭園が自動で切り替わる背景スライドショー */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  animation: scenicSlideshow 24s infinite ease-in-out;
+}
+
+/* 文字を読みやすくする半透明ダークグラデーションオーバーレイ */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  background: linear-gradient(135deg, rgba(15, 32, 39, 0.55), rgba(32, 58, 67, 0.45));
+}
+
+@keyframes scenicSlideshow {
+  0%, 30% {
+    /* 紅葉の風景 */
+    background-image: url("https://images.unsplash.com/photo-1508193638397-1c4234db14d8?auto=format&fit=crop&w=1920&q=80");
+  }
+  33%, 63% {
+    /* 美しい海と海岸の風景 */
+    background-image: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80");
+  }
+  66%, 96% {
+    /* 日本庭園・歴史的建造物の風景 */
+    background-image: url("https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1920&q=80");
+  }
+  100% {
+    background-image: url("https://images.unsplash.com/photo-1508193638397-1c4234db14d8?auto=format&fit=crop&w=1920&q=80");
+  }
+}
+
+/* 共通ヘッダー（ナビゲーションバー） */
+.site-header {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  padding: 14px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.site-logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #0d9488;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.user-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.95rem;
+}
+
+.badge-role {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.badge-points {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.35);
+}
+
+/* メインコンテナ（半透明白カード） */
+.main-container {
+  max-width: 960px;
+  margin: 36px auto;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.8rem;
+  color: #1e293b;
+  border-bottom: 3px solid #0d9488;
+  padding-bottom: 10px;
+  margin-bottom: 24px;
+}
+
+h2 {
+  color: #334155;
+  font-size: 1.3rem;
+  margin-top: 24px;
+}
+
+/* ボタン・リンクの装飾 */
+.btn-primary, input[type="submit"], button {
+  display: inline-block;
+  background: linear-gradient(135deg, #0d9488, #0f766e);
+  color: #fff !important;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-primary:hover, input[type="submit"]:hover, button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.4);
+}
+
+.btn-logout {
+  background: #64748b !important;
+  padding: 7px 14px !important;
+  font-size: 0.85rem !important;
+}
+
+/* テーブルデザイン */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px 0;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+th {
+  background: #0f766e;
+  color: #fff;
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+}
+
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* 観光スポットカードグリッド */
+.spot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+
+.spot-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.spot-card:hover {
+  transform: translateY(-4px);
+}
+
+.spot-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.spot-card-body {
+  padding: 18px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ログイン画面専用カード */
+.login-box {
+  max-width: 440px;
+  margin: 60px auto;
+  padding: 36px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.login-box select {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  margin: 12px 0 20px 0;
+}
+
+/* フラッシュメッセージ */
+.flash-notice {
+  max-width: 960px;
+  margin: 16px auto 0 auto;
+  background: #dcfce7;
+  color: #166534;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  border-left: 5px solid #22c55e;
+}
+
+.flash-alert {
+  max-width: 960px;
+  margin: 16px auto 0 auto;
+  background: #fee2e2;
+  color: #991b1b;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  border-left: 5px solid #ef4444;
+}

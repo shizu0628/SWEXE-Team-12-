@@ -1,26 +1,24 @@
-<div class="container">
-  <h1>ポイントを利用する</h1>
+<h1>ポイント利用（加盟店QR提示）</h1>
 
-  <% if alert %>
-    <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 16px;">
-      <%= alert %>
-    </div>
-  <% end %>
+<p>現在の保有ポイント：<strong><%= current_user.current_points %> pt</strong></p>
 
-  <p>現在の保有ポイント: <strong><%= @current_points %> pt</strong></p>
-
-  <%= form_with model: @point_transaction, url: point_transactions_path, local: true do |f| %>
-    <div style="margin-bottom: 16px;">
-      <%= f.label :amount, "利用するポイント数" %><br>
-      <%= f.number_field :amount, min: 1, max: @current_points, required: true %> pt
-    </div>
-
-    <div>
-      <%= f.submit "利用を確定する", data: { turbo_confirm: "入力したポイントを利用しますか？" } %>
-    </div>
-  <% end %>
-
-  <div style="margin-top: 20px;">
-    <%= link_to "履歴一覧へ戻る", point_transactions_path %>
+<div style="border: 2px dashed #666; padding: 16px; width: 240px; text-align: center; margin: 16px 0; background-color: #fafafa;">
+  <p style="margin: 0 0 8px 0; font-weight: bold;">店舗提示用 決済コード</p>
+  <div style="font-family: monospace; font-size: 1.4em; letter-spacing: 2px; background: #fff; padding: 12px; border: 1px solid #ccc;">
+    [ QR: USER-<%= current_user.id %> ]
   </div>
+  <p style="font-size: 0.85em; color: #555; margin: 8px 0 0 0;">店員にこの画面を提示し、利用ポイントを入力してください</p>
 </div>
+
+<%= form_with model: @point_transaction, local: true do |f| %>
+  <div>
+    <%= f.label :amount, "利用するポイント数（pt）" %><br>
+    <%= f.number_field :amount, min: 1, max: current_user.current_points, required: true, placeholder: "例: 100" %>
+  </div>
+
+  <div style="margin-top: 16px;">
+    <%= f.submit "ポイントを確定して利用する", data: { turbo_confirm: "ポイントを利用しますか？" } %>
+  </div>
+<% end %>
+
+<p style="margin-top: 20px;"><%= link_to "ポイント履歴へ戻る", point_transactions_path %></p>
