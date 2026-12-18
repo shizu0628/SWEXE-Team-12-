@@ -1,0 +1,41 @@
+<div class="login-box" style="margin: 40px auto; max-width: 520px; text-align: left;">
+  <h1 style="border: none; color: #0f766e; font-size: 1.7rem; margin-bottom: 16px;">新しいスポットを登録</h1>
+
+  <%= form_with model: @spot, local: true do |f| %>
+    <div style="margin-bottom: 14px;">
+      <%= f.label :region, "地方", style: "font-weight: bold; display: block; margin-bottom: 4px;" %>
+      <%= f.select :region, Spot::REGIONS.keys, { prompt: "地方を選択" },
+          required: true, style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <%= f.label :prefecture, "都道府県", style: "font-weight: bold; display: block; margin-bottom: 4px;" %>
+      <%= f.select :prefecture, Spot::REGIONS.values.flat_map { |v| v[:prefectures] }, { prompt: "都道府県を選択" },
+          required: true, style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <%= f.label :name, "スポット名称", style: "font-weight: bold; display: block; margin-bottom: 4px;" %>
+      <%= f.text_field :name, placeholder: "例：飯塚歴史資料館", required: true,
+          style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <div style="margin-bottom: 14px;">
+      <%= f.label :description, "説明", style: "font-weight: bold; display: block; margin-bottom: 4px;" %>
+      <%= f.text_area :description, rows: 3, placeholder: "どんな場所か・見どころなどを入力", required: true,
+          style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <%= f.label :reward_points, "獲得ポイント", style: "font-weight: bold; display: block; margin-bottom: 4px;" %>
+      <%= f.number_field :reward_points, value: (@spot.reward_points || 100), min: 10, step: 10,
+          style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <%= f.submit "スポットを登録する", class: "btn-primary", style: "width: 100%; padding: 12px; font-size: 1rem;" %>
+  <% end %>
+
+  <div style="text-align: center; margin-top: 16px;">
+    <%= link_to "← マップに戻る", spots_path, style: "color: #64748b; text-decoration: none;" %>
+  </div>
+</div>

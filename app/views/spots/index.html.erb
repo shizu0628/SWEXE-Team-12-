@@ -1,49 +1,93 @@
-<h1>おすすめ観光スポット一覧</h1>
-
-<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
-  <p style="margin: 0; color: #475569;">現地で撮影した写真を投稿すると、地域加盟店で使えるポイントがもらえます！</p>
-  <%= link_to "自分の投稿履歴・ポイント確認", point_transactions_path, class: "btn-primary" %>
-</div>
-
-<div class="spot-grid">
-  <% @spots.each do |spot| %>
-    <div class="spot-card">
-      <% if spot.name.include?("資料館") %>
-        <!-- 飯塚歴史資料館 専用ビジュアル -->
-        <div style="height: 200px; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #93c5fd 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; position: relative; overflow: hidden;">
-          <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/>
-          </svg>
-          <span style="margin-top: 8px; font-weight: bold; letter-spacing: 2px; font-size: 0.9rem; background: rgba(0,0,0,0.25); padding: 4px 12px; border-radius: 999px;">歴史・文化スポット</span>
-        </div>
+<div class="container">
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+    <h1 style="margin: 0; border: none; padding: 0;">
+      <% if @selected_prefecture.present? %>
+        <%= @selected_prefecture %>の観光スポット
+      <% elsif @selected_region.present? %>
+        <%= @selected_region %>の都道府県を選択
       <% else %>
-        <!-- 旧伊藤伝右衛門邸 専用ビジュアル（日本庭園・紅葉イメージ） -->
-        <div style="height: 200px; background: linear-gradient(135deg, #065f46 0%, #0d9488 55%, #d97706 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; position: relative; overflow: hidden;">
-          <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 20h20"/><path d="M4 20v-6l8-6 8 6v6"/><path d="M9 20v-5h6v5"/><path d="M12 3v5"/><path d="M7 9l5-4 5 4"/>
-          </svg>
-          <span style="margin-top: 8px; font-weight: bold; letter-spacing: 2px; font-size: 0.9rem; background: rgba(0,0,0,0.25); padding: 4px 12px; border-radius: 999px;">日本庭園・歴史的建造物</span>
-        </div>
+        日本全国 観光スポットマップ
       <% end %>
+    </h1>
 
-      <div class="spot-card-body">
-        <div>
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px;">
-            <h3 style="margin: 0; font-size: 1.2rem; color: #0f172a;">
-              <%= link_to spot.name, spot_path(spot), style: "text-decoration: none; color: inherit;" %>
-            </h3>
-            <span class="badge-points">+<%= spot.reward_points %> pt</span>
-          </div>
-          <p style="color: #475569; font-size: 0.94rem; line-height: 1.6; margin-bottom: 18px;">
-            <%= spot.description %>
-          </p>
-        </div>
-        <div>
-          <%= link_to "このスポットの写真を投稿する", new_photo_post_path(spot_id: spot.id), class: "btn-primary", style: "width: 100%;" %>
-        </div>
-      </div>
+    <%= link_to "＋ 新しいスポットを登録",
+        new_spot_path(region: @selected_region, prefecture: @selected_prefecture),
+        class: "btn-primary",
+        style: "text-decoration: none; padding: 10px 16px; border-radius: 8px; font-weight: bold;" %>
+  </div>
+
+  <!-- パンくずナビ（戻るボタン） -->
+  <div style="margin-bottom: 20px; font-size: 0.9rem; color: #64748b;">
+    <%= link_to "日本地図（地方選択）", spots_path, style: "color: #0f766e; text-decoration: none; font-weight: bold;" %>
+    <% if @selected_region.present? %>
+      ＞ <%= link_to @selected_region, spots_path(region: @selected_region), style: "color: #0f766e; text-decoration: none; font-weight: bold;" %>
+    <% end %>
+    <% if @selected_prefecture.present? %>
+      ＞ <strong><%= @selected_prefecture %></strong>
+    <% end %>
+  </div>
+
+  <% if @selected_region.blank? %>
+    <!-- ① 日本地図風・地方選択グリッド -->
+    <p style="color: #475569; margin-bottom: 20px;">まずは行きたい地方をクリックしてください。</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 32px;">
+      <% Spot::REGIONS.each do |region_name, data| %>
+        <% count = Spot.where(region: region_name).count %>
+        <%= link_to spots_path(region: region_name),
+            style: "display: block; text-decoration: none; background: #{data[:color]}; color: white; padding: 22px 16px; border-radius: 14px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.08);" do %>
+          <div style="font-size: 1.25rem; font-weight: bold; margin-bottom: 6px;"><%= region_name %></div>
+          <div style="font-size: 0.85rem; opacity: 0.9;">登録スポット: <%= count %>件</div>
+        <% end %>
+      <% end %>
+    </div>
+
+  <% elsif @selected_prefecture.blank? %>
+    <!-- ② 都道府県選択ボタン -->
+    <p style="color: #475569; margin-bottom: 16px;">都道府県を選んでください。</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px;">
+      <% Spot::REGIONS[@selected_region][:prefectures].each do |pref| %>
+        <% count = Spot.where(prefecture: pref).count %>
+        <%= link_to spots_path(region: @selected_region, prefecture: pref),
+            style: "text-decoration: none; background: #f8fafc; color: #0f172a; border: 2px solid #cbd5e1; padding: 12px 18px; border-radius: 10px; font-weight: bold;" do %>
+          <%= pref %> <span style="color: #0f766e; font-size: 0.85rem;">(<%= count %>)</span>
+        <% end %>
+      <% end %>
     </div>
   <% end %>
-</div>
 
-<p style="margin-top: 28px;"><%= link_to "← トップ画面へ戻る", root_path, style: "color: #0f766e; font-weight: bold; text-decoration: none;" %></p>
+  <!-- ③ スポット一覧カード -->
+  <% if @selected_prefecture.present? %>
+    <% if @spots.any? %>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;">
+        <% @spots.each do |spot| %>
+          <div style="background: white; border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+            <div style="background: linear-gradient(135deg, #0f766e, #0284c7); color: white; padding: 28px 16px; text-align: center;">
+              <div style="font-size: 0.85rem; background: rgba(255,255,255,0.2); display: inline-block; padding: 4px 12px; border-radius: 999px;">
+                <%= spot.prefecture %>
+              </div>
+            </div>
+            <div style="padding: 18px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <h2 style="margin: 0; font-size: 1.15rem;"><%= spot.name %></h2>
+                <span style="background: #f59e0b; color: white; font-size: 0.8rem; font-weight: bold; padding: 4px 10px; border-radius: 999px;">
+                  +<%= spot.reward_points %> pt
+                </span>
+              </div>
+              <p style="color: #475569; font-size: 0.9rem; margin: 0 0 16px 0;"><%= spot.description %></p>
+              <%= link_to "このスポットの写真を投稿する", new_photo_post_path(spot_id: spot.id),
+                  class: "btn-primary",
+                  style: "display: block; text-align: center; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold;" %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <div style="text-align: center; padding: 40px 20px; background: #f8fafc; border-radius: 12px; border: 1px dashed #cbd5e1;">
+        <p style="color: #64748b; margin-bottom: 14px;"><%= @selected_prefecture %>にはまだスポットが登録されていません。</p>
+        <%= link_to "最初のスポットを登録する",
+            new_spot_path(region: @selected_region, prefecture: @selected_prefecture),
+            class: "btn-primary", style: "text-decoration: none; padding: 10px 20px; border-radius: 8px;" %>
+      </div>
+    <% end %>
+  <% end %>
+</div>
