@@ -1,0 +1,48 @@
+<div class="login-box" style="margin: 50px auto; max-width: 440px;">
+  <h1 style="border: none; color: #0f766e; font-size: 1.9rem; margin-bottom: 6px; padding-bottom: 0;">新規会員登録</h1>
+  <p style="color: #64748b; font-size: 0.9rem; margin-top: 0; margin-bottom: 20px;">
+    アカウントを作成して観光Vlog投稿を始めましょう
+  </p>
+
+  <% if @user.errors.any? %>
+    <div class="flash-alert" style="margin: 0 0 16px 0; text-align: left; font-size: 0.85rem;">
+      <ul style="margin: 0; padding-left: 18px;">
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @user, url: signup_path, local: true do |f| %>
+    <div style="text-align: left; margin-bottom: 12px;">
+      <%= f.label :name, "ニックネーム（表示名）", style: "font-weight: bold; font-size: 0.9rem; display: block; margin-bottom: 4px;" %>
+      <%= f.text_field :name, placeholder: "例：飯塚 旅人", required: true,
+          style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <div style="text-align: left; margin-bottom: 12px;">
+      <%= f.label :email, "メールアドレス", style: "font-weight: bold; font-size: 0.9rem; display: block; margin-bottom: 4px;" %>
+      <%= f.email_field :email, placeholder: "you@example.com", required: true,
+          style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <div style="text-align: left; margin-bottom: 12px;">
+      <%= f.label :password, "パスワード", style: "font-weight: bold; font-size: 0.9rem; display: block; margin-bottom: 4px;" %>
+      <%= f.password_field :password, placeholder: "6文字以上推奨", required: true,
+          style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <div style="text-align: left; margin-bottom: 20px;">
+      <%= f.label :password_confirmation, "パスワード（確認用）", style: "font-weight: bold; font-size: 0.9rem; display: block; margin-bottom: 4px;" %>
+      <%= f.password_field :password_confirmation, placeholder: "もう一度入力", required: true,
+          style: "width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;" %>
+    </div>
+
+    <%= f.submit "登録して始める", class: "btn-primary", style: "width: 100%; padding: 12px; font-size: 1rem;" %>
+  <% end %>
+
+  <p style="margin-top: 18px; font-size: 0.9rem;">
+    すでにアカウントをお持ちの方は <%= link_to "ログイン", login_path, style: "color: #0f766e; font-weight: bold;" %>
+  </p>
+</div>

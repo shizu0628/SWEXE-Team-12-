@@ -24,7 +24,7 @@ class PhotoPostsController < ApplicationController
   private
 
   def photo_post_params
-    params.require(:photo_post).permit(:spot_id, :image_url)
+    params.require(:photo_post).permit(:spot_id, :title, :comment, :image, :image_url)
   end
 
   # 相方のログイン機能マージ前でも単独で動作確認できるようにする補助メソッド

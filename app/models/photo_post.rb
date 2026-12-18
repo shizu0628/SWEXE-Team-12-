@@ -1,7 +1,8 @@
 class PhotoPost < ApplicationRecord
   belongs_to :user
   belongs_to :spot
+  has_one_attached :image
 
-  validates :image_url, presence: true
-  validates :status, presence: true, inclusion: { in: %w[審査中 承認 却下] }
+  validates :title, presence: true
+  validates :comment, presence: true
 end
