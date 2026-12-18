@@ -35,12 +35,16 @@ if PhotoPost.count.zero?
   PhotoPost.create!(
     user: tourist,
     spot: spot1,
+    title: "飯塚歴史資料館を訪れました",
+    comment: "展示が分かりやすく、地域の歴史を楽しく学べました。",
     image_url: "https://example.com/sample_photo1.jpg",
     status: "承認"
   )
   PhotoPost.create!(
     user: tourist,
     spot: spot2,
+    title: "旧伊藤伝右衛門邸の日本庭園",
+    comment: "立派な建築と美しい庭園でとても癒やされました。",
     image_url: "https://example.com/sample_photo2.jpg",
     status: "審査中"
   )
