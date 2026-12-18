@@ -3,21 +3,29 @@ tourist = User.find_or_create_by!(email: "tourist@example.com") do |user|
   user.name = "観光 太郎"
   user.role = "tourist"
   user.current_points = 500
+  user.password = "password"
+  user.password_confirmation = "password"
 end
 
 admin = User.find_or_create_by!(email: "admin@example.com") do |user|
   user.name = "地域観光 管理者"
   user.role = "admin"
   user.current_points = 0
+  user.password = "password"
+  user.password_confirmation = "password"
 end
 
 # 観光スポットの初期データ
 spot1 = Spot.find_or_create_by!(name: "飯塚歴史資料館") do |spot|
+  spot.region = "九州・沖縄"
+  spot.prefecture = "福岡県"
   spot.description = "地域の歴史と文化を学べる定番スポットです。"
   spot.reward_points = 100
 end
 
 spot2 = Spot.find_or_create_by!(name: "旧伊藤伝右衛門邸") do |spot|
+  spot.region = "九州・沖縄"
+  spot.prefecture = "福岡県"
   spot.description = "美しい日本庭園と歴史的建造物が見どころです。"
   spot.reward_points = 200
 end
